@@ -1,0 +1,73 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg p-4 rounded-4">
+        <a routerLink="/" class="btn btn-primary position-fixed top-0 end-0 m-3 shadow">
+          <i class="bi bi-house-door-fill me-1"></i>
+          Inicio
+        </a>
+        <h2 class="text-center mb-4 text-primary fw-bold">Registro de Bicicleta</h2>
+
+        <form [formGroup]="bicicletaForm" (ngSubmit)="registrarbicicleta()">
+          <!-- Marca -->
+          <div class="mb-3">
+            <label class="form-label">Marca:</label>
+            <input type="text" formControlName="marca" class="form-control" placeholder="Ingrese marca">
+            <div class="text-danger small mt-1"
+                 *ngIf="bicicletaForm.get('marca')?.invalid && bicicletaForm.get('marca')?.touched">
+              Campo obligatorio
+            </div>
+          </div>
+
+          <!-- Modelo -->
+          <div class="mb-3">
+            <label class="form-label">Modelo:</label>
+            <input type="text" formControlName="modelo" class="form-control" placeholder="Ingrese modelo">
+            <div class="text-danger small mt-1"
+                 *ngIf="bicicletaForm.get('modelo')?.invalid && bicicletaForm.get('modelo')?.touched">
+              Campo obligatorio
+            </div>
+          </div>
+            <!-- Color -->
+            <div class="mb-3">
+            <label class="form-label">Color:</label>
+            <input type="text" formControlName="color" class="form-control" placeholder="Ingrese color">
+            <div class="text-danger small mt-1"
+                 *ngIf="bicicletaForm.get('color')?.invalid && bicicletaForm.get('color')?.touched">
+              Campo obligatorio
+            </div>
+          </div>
+            <!-- Rut Propietario -->
+            <div class="mb-3">
+            <label class="form-label">RUT Propietario:</label>
+            <input type="text" formControlName="rut" class="form-control" placeholder="Ingrese RUT">
+            <div class="text-danger small mt-1"
+                 *ngIf="bicicletaForm.get('Rut')?.invalid && bicicletaForm.get('Rut')?.touched">
+              Campo obligatorio
+            </div>
+          </div>
+            <!-- Estacionamiento -->
+            <div class="mb-3">
+            <label class="form-label">Estacionamiento:</label>
+            <input type="text" formControlName="estacionamiento" class="form-control" placeholder="Ingrese estacionamiento">
+            <div class="text-danger small mt-1"
+                 *ngIf="bicicletaForm.get('estacionamiento')?.invalid && bicicletaForm.get('estacionamiento')?.touched">
+              Campo obligatorio
+            </div>
+          </div>
+
+          <!-- Botón -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary" [disabled]="bicicletaForm.invalid">
+              Registrar
+            </button>
+          </div>
+        </form>
+
+        <!-- Mensaje -->
+        <p class="text-center mt-3 text-success fw-semibold">{{ mensaje }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
